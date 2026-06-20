@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FD Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    overflow:hidden;
+}
+
+/* Floating circles */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    animation:float 8s infinite ease-in-out;
+}
+
+body::before{
+    width:250px;
+    height:250px;
+    top:-60px;
+    left:-60px;
+}
+
+body::after{
+    width:300px;
+    height:300px;
+    bottom:-80px;
+    right:-80px;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(25px);
+    }
+}
+
+.container{
+    width:450px;
+    padding:30px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    color:white;
+    text-align:center;
+    animation:slideUp 1s ease;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    margin-bottom:25px;
+    color:#ffd700;
+}
+
+h2{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.value{
+    font-size:22px;
+    font-weight:bold;
+    color:#ffeb3b;
+    margin:8px 0 15px;
+}
+
+/* Slider Styling */
+input[type="range"]{
+    width:100%;
+    appearance:none;
+    height:8px;
+    border-radius:10px;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    outline:none;
+}
+
+input[type="range"]::-webkit-slider-thumb{
+    appearance:none;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#ffd700;
+    cursor:pointer;
+    box-shadow:0 0 10px rgba(255,215,0,.8);
+}
+
+/* Button */
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:17px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px rgba(255,81,47,.7);
+}
+
+/* Result */
+#result{
+    margin-top:25px;
+    padding:15px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    color:#00ffcc;
+    opacity:0;
+    transform:scale(0.8);
+    transition:.5s;
+}
+
+.show{
+    opacity:1 !important;
+    transform:scale(1) !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💰 FD Calculator</h1>
+
+    <h2>Principal Amount</h2>
+    <input type="range" id="amount" min="1000" max="100000" step="1000"
+           value="1000"
+           oninput="amountValue.innerText=this.value">
+    <p class="value">₹ <span id="amountValue">1000</span></p>
+
+    <h2>Interest Rate (%)</h2>
+    <input type="range" id="interest" min="1" max="18" step="1"
+           value="1"
+           oninput="interestValue.innerText=this.value">
+    <p class="value"><span id="interestValue">1</span>%</p>
+
+    <h2>Time (Years)</h2>
+    <input type="range" id="time" min="1" max="10" step="1"
+           value="1"
+           oninput="timeValue.innerText=this.value">
+    <p class="value"><span id="timeValue">1</span> Year(s)</p>
+
+    <button onclick="calculateFD()">Calculate</button>
+
+    <h2 id="result"></h2>
+
+</div>
+
+<script>
+function calculateFD() {
+
+    let principal = Number(document.getElementById("amount").value);
+    let rate = Number(document.getElementById("interest").value);
+    let time = Number(document.getElementById("time").value);
+
+    let fdInterest = (principal * rate * time) / 100;
+    let maturityAmount = principal + fdInterest;
+
+    let result = document.getElementById("result");
+
+    result.innerHTML =
+        "📈 Interest Earned = ₹" +
+        fdInterest.toLocaleString() +
+        "<br><br>💵 Maturity Amount = ₹" +
+        maturityAmount.toLocaleString();
+
+    result.classList.remove("show");
+
+    setTimeout(()=>{
+        result.classList.add("show");
+    },100);
+}
+</script>
+
+</body>
+</html>
